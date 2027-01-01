@@ -1,0 +1,46 @@
+/* Title band film, pause control, key figures, product page. Tokens only, no raw brand colours. */
+
+/* ---------- film behind a page title ----------
+   Worst case is a pure white frame: at 72% of these dark tints the white title still has about 5:1. */
+.co-band-tint { background: linear-gradient(100deg, rgb(var(--navy-rgb) / .78) 0%, color-mix(in srgb, color-mix(in srgb, var(--navy) 65%, var(--blue)) 74%, transparent) 48%, color-mix(in srgb, color-mix(in srgb, var(--navy) 50%, var(--teal)) 74%, transparent) 100%); }
+[dir="rtl"] .co-band-tint { background: linear-gradient(260deg, rgb(var(--navy-rgb) / .78) 0%, color-mix(in srgb, color-mix(in srgb, var(--navy) 65%, var(--blue)) 74%, transparent) 48%, color-mix(in srgb, color-mix(in srgb, var(--navy) 50%, var(--teal)) 74%, transparent) 100%); }
+
+/* ---------- pause control: invisible until it receives the keyboard focus ---------- */
+.co-pause { position: absolute; z-index: 5; inset-inline-start: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.co-pause:focus-visible { width: auto; height: auto; min-height: 44px; padding: 0 18px; clip-path: none; background: #fff; color: var(--navy); font-size: 15px; font-weight: 600; border-radius: 3px; }
+
+/* ---------- key figures ---------- */
+.co-figures > * + * { border-top: 1px solid rgb(255 255 255 / .2); }
+@media (min-width: 640px) {
+  .co-figures > * + * { border-top: 0; }
+  .co-figures > :nth-child(n+3) { border-top: 1px solid rgb(255 255 255 / .2); }
+  .co-figures > :nth-child(even) { border-inline-start: 1px solid rgb(255 255 255 / .2); }
+}
+@media (min-width: 1024px) {
+  .co-figures > :nth-child(n+3) { border-top: 0; }
+  .co-figures > * + * { border-inline-start: 1px solid rgb(255 255 255 / .2); }
+}
+
+/* ---------- product page: action bar on phones ---------- */
+.co-buybar { position: fixed; z-index: 38; inset-inline: 0; bottom: 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -2px 14px rgb(0 0 0 / .16); visibility: hidden; transform: translateY(110%); transition: transform 300ms var(--ease-out), visibility 300ms; }
+.co-buybar[data-on] { visibility: visible; transform: none; }
+body:has([data-cookie-consent]) .co-buybar { visibility: hidden; transform: translateY(110%); } /* the cookie card goes first */
+@media (min-width: 768px) { .co-buybar { display: none; } }
+@media (max-width: 767px) {
+  /* the bar already carries WhatsApp, and a focused field must not end up underneath it */
+  body:has(.co-buybar[data-on]):not(:has([data-cookie-consent])) .vt-whatsapp { visibility: hidden; opacity: 0; }
+  html:has(.co-buybar[data-on]) { scroll-padding-bottom: 84px; }
+}
+
+/* ---------- specification and comparison tables ---------- */
+.co-table { width: 100%; border-collapse: collapse; background: #fff; text-align: start; }
+.co-table th, .co-table td { padding: 14px 20px; text-align: start; vertical-align: top; }
+.co-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+.co-table tbody th { font-weight: 400; color: var(--ink-2); }
+.co-table tbody td { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+@media (max-width: 767px) { .co-compare th, .co-compare td { padding: 12px; } }
+.co-compare tbody td { font-weight: 400; color: var(--ink-2); }
+.co-compare tbody td[data-differs] { font-weight: 600; color: var(--ink); background: var(--mint); }
+.co-compare th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: #fff; }
+
+@media (prefers-reduced-motion: reduce) { .co-buybar { transition-duration: 1ms; } }

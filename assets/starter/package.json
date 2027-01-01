@@ -1,0 +1,56 @@
+{
+  "name": "company-website",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "start:test": "node scripts/start-test.mjs",
+    "lint": "eslint",
+    "types": "next typegen && tsc --noEmit",
+    "check": "node scripts/check-site.mjs",
+    "check:text": "node scripts/check-text.mjs",
+    "check:colours": "node scripts/palette.mjs --check",
+    "test:forms": "node scripts/test-forms.mjs",
+    "test:realtime": "node scripts/test-realtime.mjs",
+    "test:accounts": "node scripts/test-accounts.mjs",
+    "staff": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/staff.mjs",
+    "samples": "node scripts/media/placeholders.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@gsap/react": "^2.1.2",
+    "@number-flow/react": "^0.6.2",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.27",
+    "lucide-react": "^1.59.0",
+    "motion": "^12.43.0",
+    "next": "16.5.3",
+    "nodemailer": "^10.6.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "sharp": "^0.34.0",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.0",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^24.19.5",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "playwright": "^1.66.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+# requests, staff accounts, uploads and the first password live here: never commit or share this folder
+data/

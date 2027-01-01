@@ -1,0 +1,24 @@
+/*
+  COLOURS OF THE BRAND. Written by scripts/palette.mjs from the logo; edit by hand only to fine-tune, then run it with --check.
+  --navy   deepest brand tone: footer, dark bands, text on the accent
+  --blue   main brand colour: links, small buttons, key numbers
+  --teal   bridge between the two logo colours: end of the brand band, third tile
+  --break  the accent. ONE job: the main action, focus and selection, the one number that matters
+  --mist   cool section ground          --mint  pale accent for differences and icon plates
+*/
+:root {
+  --navy: #12203a;
+  --blue: #2a4d86;
+  --teal: #23707a;
+  --break: #e0a53a;
+  --break-hover: #ecba5e;
+  --on-break: #12203a;
+  --mist: #f3f6fa;
+  --mint: #f8edd6;
+  --ink: #12203a;
+  --ink-2: #566074;
+  --navy-rgb: 18 32 58;
+  --blue-rgb: 42 77 134;
+  --teal-rgb: 35 112 122;
+  --break-rgb: 224 165 58;
+}

@@ -1,0 +1,54 @@
+/*
+  STYLES OF THE FORMS, for a site that keeps its own design.
+  In the site's main style sheet, right after  @import "tailwindcss";   add   @import "./forms.css";
+  Then point the first block to the site's own colours and fonts. Nothing here changes the rest of the site.
+*/
+:root {
+  --bg: #ffffff;                       /* ground of fields and panels */
+  --surface: #f5f5f5;                  /* quiet panels, for instance the calculator */
+  --ink: #1c1c1c;                      /* text */
+  --ink-2: #565656;                    /* secondary text, at least 4.5:1 on the ground */
+  --ink-3: #6f6f6f;                    /* small notes */
+  --line: #e5e5e5;
+  --blue: #1c1c1c;                     /* links inside the forms */
+  --break: #1c1c1c;                    /* main button */
+  --break-hover: #333333;
+  --on-break: #ffffff;                 /* text of the main button */
+  --raised: var(--bg); --mint: var(--surface); --mist: var(--surface); --navy: var(--ink); --teal: var(--blue);
+  --danger: oklch(0.52 0.17 25); --warn: oklch(0.55 0.11 70); --ok: oklch(0.5 0.1 150);
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised);
+  --color-ink: var(--ink); --color-ink-2: var(--ink-2); --color-ink-3: var(--ink-3); --color-line: var(--line);
+  --color-blue: var(--blue); --color-break: var(--break); --color-on-break: var(--on-break);
+  --color-danger: var(--danger); --color-warn: var(--warn); --color-ok: var(--ok);
+  --font-display: inherit;             /* titles of the steps: the site's own title font */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: 0 1.5rem; border-radius: 3px; font-size: 17px; line-height: 1.1;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .btn-primary { background: var(--break); color: var(--on-break); }
+  .btn-ghost { color: var(--ink); box-shadow: inset 0 0 0 1px #bdbdbd; }
+  @media (hover: hover) { .btn-primary:hover { background: var(--break-hover); } .btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); } }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .input { min-height: 48px; width: 100%; padding: 0 14px; border-radius: 3px; background: #fff; color: var(--ink); border: 1px solid #949494; font-size: 16px; transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out); }
+  textarea.input { padding: 12px 14px; min-height: 120px; }
+  .input:focus { outline: none; border-color: var(--ink-2); box-shadow: 0 0 0 3px color-mix(in oklch, var(--break) 45%, transparent); }
+  .input[aria-invalid="true"] { border-color: var(--danger); }
+  .field-error { color: var(--danger); font-size: 14px; }
+  .hit { position: relative; }
+  .hit::after { content: ""; position: absolute; inset: -10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .input, .check-draw *, .pop-in, .result-swap) { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
