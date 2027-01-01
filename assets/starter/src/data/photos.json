@@ -1,0 +1,90 @@
+[
+ {
+  "name": "sample-01",
+  "group": "sample",
+  "width": 2400,
+  "height": 1600,
+  "alt": {
+   "en": "Sample picture 1",
+   "fr": "Image d'exemple 1",
+   "ar": "صورة تجريبية 1"
+  }
+ },
+ {
+  "name": "sample-02",
+  "group": "sample",
+  "width": 2400,
+  "height": 1600,
+  "alt": {
+   "en": "Sample picture 2",
+   "fr": "Image d'exemple 2",
+   "ar": "صورة تجريبية 2"
+  }
+ },
+ {
+  "name": "sample-03",
+  "group": "sample",
+  "width": 2400,
+  "height": 1600,
+  "alt": {
+   "en": "Sample picture 3",
+   "fr": "Image d'exemple 3",
+   "ar": "صورة تجريبية 3"
+  }
+ },
+ {
+  "name": "sample-04",
+  "group": "sample",
+  "width": 2400,
+  "height": 1600,
+  "alt": {
+   "en": "Sample picture 4",
+   "fr": "Image d'exemple 4",
+   "ar": "صورة تجريبية 4"
+  }
+ },
+ {
+  "name": "sample-05",
+  "group": "sample",
+  "width": 2400,
+  "height": 1600,
+  "alt": {
+   "en": "Sample picture 5",
+   "fr": "Image d'exemple 5",
+   "ar": "صورة تجريبية 5"
+  }
+ },
+ {
+  "name": "sample-06",
+  "group": "sample",
+  "width": 2400,
+  "height": 1600,
+  "alt": {
+   "en": "Sample picture 6",
+   "fr": "Image d'exemple 6",
+   "ar": "صورة تجريبية 6"
+  }
+ },
+ {
+  "name": "sample-07",
+  "group": "sample",
+  "width": 2400,
+  "height": 1600,
+  "alt": {
+   "en": "Sample picture 7",
+   "fr": "Image d'exemple 7",
+   "ar": "صورة تجريبية 7"
+  }
+ },
+ {
+  "name": "sample-08",
+  "group": "sample",
+  "width": 2400,
+  "height": 1600,
+  "alt": {
+   "en": "Sample picture 8",
+   "fr": "Image d'exemple 8",
+   "ar": "صورة تجريبية 8"
+  }
+ }
+]

@@ -6,4 +6,4 @@ next-env.d.ts
 .env*
 !.env.example
 # requests, staff accounts, uploads and the first password live here: never commit or share this folder
-data/
+/data/
